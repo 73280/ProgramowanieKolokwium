@@ -1,0 +1,68 @@
+<html>
+	<head>
+		<meta charset="utf-8">
+		<link rel="stylesheet" href="styl.css">
+		<title>KOLOKWIUM - Kalklulator mnożenia</title>
+	</head>
+	<body>
+		<div id="lewy">
+			<header>
+				<h1>Kalkulator mnożenia</h1>
+				<a href="https://github.com/73280/ProgramowanieKolokwium">Link do repozytorium</a>
+			</header>
+			<form id="kalkulator" action="" method="get" name="kalkulator">
+				Liczba 1: <input type="number" id="a"/><br>
+				<br>
+				Liczba 2: <input type="number" id="b"/><br>
+			</form>
+			<button id="button-przelicz" onclick="przelicz()">Przelicz</button>
+			<span id="komunikat"></span>
+		</div>
+		<div id="prawy">
+			<span id="span-wynik"></span>
+		</div>
+
+		<script>
+			function przelicz(){
+					var a = parseFloat(document.getElementById("a").value)
+					var b = parseFloat(document.getElementById("b").value)
+					var komunikat = document.getElementById("komunikat")
+					var spanWynik = document.getElementById("span-wynik")
+					
+					var blad = ""
+					komunikat.innerHTML = ""
+
+					//Walidacja
+					if(!a){
+						blad += "Podaj liczbę 1! "
+					}else{
+						if(!(Number.isInteger(a))){
+							blad += "Liczba 1 musi być całkowita! "
+						}
+						if(!(a>0)){
+							blad += "Liczba 1 musi być większa od zera! "
+						}
+					}
+
+					if(!b){
+						blad += "Podaj liczbę 2! "
+					}else{
+						if(!(Number.isInteger(b))){
+							blad += "Liczba 2 musi być całkowita! "
+						}
+						if(!(b>0)){
+							blad += "Liczba 2 musi być większa od zera! "
+						}
+					}
+					if(!(blad=="")){
+						komunikat.innerHTML = blad
+						console.log("jestem")
+					}else{
+						var wynik = a * b
+						console.log("jestem2")
+						spanWynik.innerHTML = "Wynik mnożenia "+a+" i "+b+" to "+wynik
+					}
+			}
+		</script>
+	</body>
+</html>
