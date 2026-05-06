@@ -12,7 +12,8 @@ header{
 	float: right;
 	border: 1px solid black;
 	width: 78%;
-	height: 90%
+	height: 90%;
+	overflow: scroll;
 }
 #kalkulator{
 	padding: 5%;
@@ -29,4 +30,19 @@ header{
 }
 #komunikat{
 	color: red
+}
+#tabela{
+	margin: 10%;
+	border-collapse: collapse;
+}
+#tabelka{
+	padding: 10%;
+}
+#tabelka td{
+	min-width: 50px;
+	min-height: 50px;
+	border: 1px solid black;
+	text-align: center;
+	font-weight: bold;
+	font-size: 36;
 }
