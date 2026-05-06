@@ -111,11 +111,22 @@
 								var obiekt = document.createElement("td")
 								var liczbaDoZapisania = document.createTextNode(liczba)
 								obiekt.append(liczbaDoZapisania)
+								obiekt.setAttribute("rowId", i)
+								obiekt.setAttribute("columnId", j)
+								let id = i+""+j
+								obiekt.setAttribute("id", id)
+								obiekt.setAttribute("onClick", "Podswietl("+i+","+j+")")
 								document.getElementById(i).appendChild(obiekt)
 								liczba++
 							}
 						}
 					}
+			}
+			function Podswietl(i, j){
+				
+				let id = i+""+j
+				console.log(id)
+				document.getElementById(id).style.background = "yellow";
 			}
 		</script>
 	</body>
